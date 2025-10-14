@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Lato&display=swap');
 
+:root {
+    --shadow: rgb(158, 158, 158);
+    --card-shadow: 2px 2px 5px var(--shadow);
+}
 * {
     margin: 0;
     padding: 0;
@@ -7,8 +11,15 @@
     font-family: 'Lato',Arial, Helvetica, sans-serif;
 }
 
+body {
+    background-color: lightblue;
+}
+
+.desc, p {
+    color: rgb(87, 86, 86);
+}
 .container div {
-    outline: 2px solid red;
+    /* outline: 2px solid red; */
 }
 
 .container {
@@ -17,19 +28,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr 2fr 1fr;
     grid-template-rows: repeat(5, 1fr) 0.2fr;
-}
-
-.projects {
-    background-color: pink;
-    grid-column: 2/-2;
-    grid-row: 2/6;
-}
-
-.right {
-    background-color: greenyellow;
-    grid-column: -2/-1;
-    grid-row: 2/6;
-    margin-right: 1em;
 }
 
 svg {
@@ -79,10 +77,12 @@ svg {
 /* header */
 
 .header {
-    background-color: yellow;
+    background-color: white;
     grid-column: 2/-1;
     display: grid;
     grid-template-columns: 1.5fr 1fr;
+    box-shadow: 0 3px 5px var(--shadow);
+    margin-bottom: 0.5em;
 }
 
 .search {
@@ -102,5 +102,179 @@ svg {
 }
 .header svg {
     fill: black;
-    height: 2em;
+    height: 1.7em;
+}
+
+.user {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 5em;
+    align-items: center;
+    gap: 1.5em;
+}
+
+.user h3 {
+    padding-left: 0.5em;
+}
+.user img {
+    height: 2.7em;
+}
+
+.user-card {
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+
+}
+
+.salutations {
+    padding-top: 10px;
+}
+.user-name {
+    grid-row: 2/4;
+    font-size: 1.7em;
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+.card-pfp {
+    grid-row: 1/4;
+    align-self: center;
+    justify-self: center;
+}
+
+.user-card img {
+    height: 4em;
+}
+
+.utility {
+    display: flex;
+    align-items: center;
+    gap: 2em;
+    padding: 0 2em;
+}
+
+.utility * {
+    flex: 0 1 33%;
+}
+
+.util-buttons {
+    padding: 1em 0;
+    border-radius: 30px;
+    background-color: lightcoral;
+    border-style: none;
+    color: white;
+    font-weight: bold;
+}
+
+
+/* article section/projects */
+
+.projects {
+    background-color: transparent;
+    grid-column: 2/-2;
+    grid-row: 2/-1;
+    overflow-y: scroll;
+}
+
+.projects::-webkit-scrollbar {
+    display: none;
+}
+
+.projects-title {
+    padding: 0.5em 0 0 0.5em;
+}
+
+.projects-container {
+    padding: 1em;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2em;
+}
+
+.projects-container svg {
+    height: 1.7em;
+    fill: black;
+}
+
+.cards {
+    background-color: white;
+    border-left: 0.5em solid pink;
+    border-radius: 5px;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--card-shadow);
+}
+
+.links {
+    margin-top: 1em;
+    display: flex;
+    gap: 2em;
+    justify-content: flex-end;
+}
+
+
+/* right */
+
+.right {
+    display: grid;
+    grid-template-rows: 0.5fr 3fr 0.5fr 3fr;
+    grid-column: -2/-1;
+    grid-row: 2/-1;
+    margin-right: 2em;
+
+}
+
+.announcements, .trending {
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: var(--card-shadow);
+    margin-top: 0.8em;
+}
+
+.right-title {
+    padding-top: 0.5em;
+}
+
+.announcements {
+    padding: 1.5em;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+hr {
+    border-style: none;
+    border: 1px solid lightgray;
+}
+
+.trending {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5em;
+    gap: 1em;
+}
+
+.trending img {
+    height: 2.8em;
+}
+
+.users {
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+    row-gap: 2px;
+    column-gap: 15px;
+}
+
+.users img {
+    grid-row: 1/7;
+}
+
+.users h5 {
+    grid-row: 2/3;
+}
+.users p {
+    font-size: 0.8em;
+    grid-row: 3/5;
 }
