@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato&display=swap');
+
+:root {
+    --shadow: rgb(158, 158, 158);
+    --card-shadow: 2px 2px 5px var(--shadow);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lato',Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: lightblue;
+}
+
+.desc, p:not(.salutations, .user-name) {
+    color: rgb(87, 86, 86);
+}
+
+.container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(max-content, 250px) 4fr 1.5fr;
+    grid-template-rows: 1fr 5fr;
+}
+
+svg {
+    fill: white;
+}
+
+/* sidebar */
+.sidebar {
+    color: white;
+    display: grid;
+    background-color: rgb(77, 77, 199);
+    grid-row: 1/-1;
+    grid-template-rows: 1fr 4fr 2fr 4fr;
+    gap: 2em;
+    padding: 0 1em;
+}
+
+.sidebar svg {
+    height: 1.4em;
+}
+
+.dash-logo svg {
+    height: 4em;
+}
+
+.dash-logo {
+    justify-self: left;
+    align-self: center;
+}
+
+.essentials,
+.help {
+    display: flex;
+    flex-direction: column;
+}
+
+.essentials > div,
+.help > div,
+.dash-logo {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 1em;
+}
+
+
+/* header */
+
+.header {
+    background-color: white;
+    grid-column: 2/-1;
+    grid-row: 1/2;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    box-shadow: 0 3px 5px var(--shadow);
+    margin-bottom: 0.5em;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+}
+
+.search .search-bar {
+    width: 90%;
+    height: 2.5em;
+    border-radius: 20px;
+    padding-left: 1em;
+    border-style: none;
+    background-color: rgb(246, 238, 238);
+}
+.header svg {
+    fill: black;
+    height: 1.7em;
+}
+
+.user {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 5em;
+    align-items: center;
+    gap: 1.5em;
+}
+
+.user h3 {
+    padding-left: 0.5em;
+}
+.user img {
+    height: 2.7em;
+}
+
+.user-card {
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+
+}
+
+.salutations {
+    padding-top: 10px;
+}
+
+.user-name {
+    grid-row: 2/4;
+    font-size: 1.7em;
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+.card-pfp {
+    grid-row: 1/4;
+    align-self: center;
+    justify-self: center;
+}
+
+.user-card img {
+    height: 4em;
+}
+
+.utility {
+    display: flex;
+    align-items: center;
+    gap: 2em;
+    padding: 0 2em;
+}
+
+.utility * {
+    flex: 0 1 33%;
+}
+
+.util-buttons {
+    padding: 1em 0;
+    border-radius: 30px;
+    background-color: lightcoral;
+    border-style: none;
+    color: white;
+    font-weight: bold;
+}
+
+
+/* article section/projects */
+
+.projects {
+    background-color: transparent;
+    grid-column: 2/-2;
+    grid-row: 2/-1;
+}
+
+
+.projects-container {
+    padding: 1em;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1em;
+}
+
+.projects-container svg {
+    height: 1.7em;
+    fill: black;
+}
+
+.cards {
+    background-color: white;
+    border-left: 0.5em solid pink;
+    border-radius: 5px;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--card-shadow);
+}
+
+.links {
+    margin-top: 1em;
+    display: flex;
+    gap: 2em;
+    justify-content: flex-end;
+}
+
+
+/* right */
+
+.right {
+    display: flex;
+    flex-direction: column;
+    grid-column: -2/-1;
+    grid-row: 2/-1;
+    margin-right: 2em;
+    gap: 1em;
+}
+
+.a-cards, .t-cards {
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: var(--card-shadow);
+    margin-top: 0.8em;
+}
+
+.right-title {
+    margin-top: 0.5em;
+}
+
+.a-cards {
+    padding: 1.5em;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+hr {
+    border-style: none;
+    border: 1px solid lightgray;
+}
+
+.t-cards {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5em;
+    gap: 1em;
+}
+
+.t-cards img {
+    height: 2.8em;
+}
+
+.users {
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+    row-gap: 2px;
+    column-gap: 15px;
+}
+
+.users img {
+    grid-row: 1/7;
+}
+
+.users h5 {
+    grid-row: 2/3;
+}
+.users p {
+    font-size: 0.8em;
+    grid-row: 3/5;
+}
